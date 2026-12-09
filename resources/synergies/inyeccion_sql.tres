@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/synergy_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"inyeccion_sql"
+display_name = "Inyección SQL"
+description = "Clave primaria + Memoria USB infectada: atraviesas un enemigo más y envenenas más seguido."
+required = Array[StringName]([&"clave_primaria", &"memoria_usb_infectada"])
+add_stats = {"pierce": 1.0, "poison_chance": 0.15}

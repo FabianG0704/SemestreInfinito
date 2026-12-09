@@ -1,0 +1,6 @@
+# Caché e importaciones generadas por Godot (se regeneran solas)
+.godot/
+# Exportaciones generadas
+/export/
+/builds/
+*.tmp

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RoomTemplate" format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/room_template.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Aula de examen"
+room_type = 1
+layout = "####################
+#..................#
+#..E..........E....#
+#.......DDDD.......#
+#..D...........D...#
+#..D...........D...#
+#.......DDDD.......#
+#....E.......E.....#
+#..................#
+####################"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"codigo_stack_overflow"
+display_name = "Código de Stack Overflow"
+description = "+1 de daño, pero tus disparos se desvían."
+color = Color(1.0, 0.55, 0.15, 1)
+add_stats = {"damage": 1.0, "spread": 0.25}
+mult_stats = {}
+price = 6
+unlock_credits = 0

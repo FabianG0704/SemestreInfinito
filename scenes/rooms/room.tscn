@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/room.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/parcial_sorpresa.tscn" id="2_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="3_door"]
+[ext_resource type="TileSet" path="res://resources/tilesets/aula_tileset.tres" id="4_tiles"]
+[ext_resource type="PackedScene" path="res://scenes/items/pickup.tscn" id="5_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(28, 28)
+
+[node name="Room" type="Node2D"]
+script = ExtResource("1_script")
+enemy_scene = ExtResource("2_enemy")
+door_scene = ExtResource("3_door")
+pickup_scene = ExtResource("5_pickup")
+
+[node name="Tiles" type="TileMapLayer" parent="."]
+tile_set = ExtResource("4_tiles")
+
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="BlockExit" type="Area2D" parent="."]
+position = Vector2(320, 160)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockExit"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="Hatch" type="Polygon2D" parent="BlockExit"]
+color = Color(0.08, 0.3, 0.16, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Glow" type="Polygon2D" parent="BlockExit"]
+color = Color(0.3, 0.85, 0.5, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Inner" type="Polygon2D" parent="BlockExit"]
+color = Color(0.05, 0.18, 0.1, 1)
+polygon = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[node name="Arrow" type="Polygon2D" parent="BlockExit"]
+color = Color(0.85, 1, 0.9, 1)
+polygon = PackedVector2Array(0, -6, 6, 1, 2, 1, 2, 6, -2, 6, -2, 1, -6, 1)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Effects" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(320, 176)
+
+[node name="CameraAnchor" type="Marker2D" parent="."]
+position = Vector2(320, 140)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"curva_de_notas"
+display_name = "Curva de notas"
+description = "+2 de daño cuando te quedan 2 o menos de estabilidad."
+color = Color(0.95, 0.4, 0.5, 1)
+add_stats = {"low_hp_damage": 2.0}
+mult_stats = {}
+price = 6
+unlock_credits = 8

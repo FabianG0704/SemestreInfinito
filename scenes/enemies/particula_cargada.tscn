@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_charged_particle.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/particula_cargada.png" id="80_art"]
+[ext_resource type="Script" path="res://scripts/effects/frame_anim.gd" id="81_anim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 8.0
+
+[node name="ParticulaCargada" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_script")
+display_name = "Partícula cargada"
+move_speed = 95.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Art" type="Sprite2D" parent="Visual"]
+texture = ExtResource("80_art")
+offset = Vector2(0, 0)
+hframes = 2
+script = ExtResource("81_anim")
+fps = 4.0
+frame_count = 0
+
+[node name="Orbit" type="Line2D" parent="Visual"]
+points = PackedVector2Array(10, 0, 7, 7, 0, 10, -7, 7, -10, 0, -7, -7, 0, -10, 7, -7, 10, 0)
+width = 1.0
+default_color = Color(1, 1, 1, 0.45)
+visible = false
+
+[node name="Core" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.4, 0.35, 1)
+polygon = PackedVector2Array(6, 0, 4, 4, 0, 6, -4, 4, -6, 0, -4, -4, 0, -6, 4, -4)
+visible = false
+
+[node name="Sign" type="Label" parent="Visual"]
+offset_left = -8.0
+offset_top = -9.0
+offset_right = 8.0
+offset_bottom = 7.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "+"
+horizontal_alignment = 1
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 2

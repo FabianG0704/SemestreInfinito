@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"almuerzo_casero"
+display_name = "Almuerzo casero"
+description = "De un solo uso: recupera toda tu estabilidad y +1 de estabilidad máxima. No ocupa espacio en el morral."
+color = Color(1.0, 0.7, 0.35, 1)
+add_stats = {"max_stability": 1.0}
+mult_stats = {}
+heal_on_pickup = 99
+consumable = true
+price = 6
+unlock_credits = 0

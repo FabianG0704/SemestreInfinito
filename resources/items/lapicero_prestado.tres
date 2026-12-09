@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"lapicero_prestado"
+display_name = "Lapicero prestado"
+description = "+1 de daño. Nadie te lo ha pedido de vuelta."
+color = Color(0.3, 0.5, 1.0, 1)
+add_stats = {"damage": 1.0}
+mult_stats = {}
+price = 7
+unlock_credits = 0

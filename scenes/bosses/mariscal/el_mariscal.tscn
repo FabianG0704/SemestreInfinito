@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/el_mariscal.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/el_mariscal.png" id="90_boss_art"]
+[ext_resource type="Script" path="res://scripts/effects/frame_anim.gd" id="91_anim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 20.0
+
+[node name="ElMariscal" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+phase_thresholds = Array[float]([0.66, 0.33])
+phase_transition_time = 2.0
+display_name = "El Mariscal"
+move_speed = 0.0
+spawn_delay = 3.0
+knockback_force = 0.0
+use_pathfinding = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Art" type="Sprite2D" parent="Visual"]
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("90_boss_art")
+hframes = 4
+script = ExtResource("91_anim")
+fps = 2.0
+frame_count = 2
+
+
+[node name="Definitiva" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Clock1" type="Label" parent="Visual/Definitiva"]
+offset_left = -64.0
+offset_top = -30.0
+offset_right = -30.0
+offset_bottom = -14.0
+theme_override_colors/font_color = Color(1, 0.45, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+text = "00:00"
+
+[node name="Clock2" type="Label" parent="Visual/Definitiva"]
+offset_left = 34.0
+offset_top = 18.0
+offset_right = 68.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.45, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+text = "23:59"
+
+[node name="Grade1" type="Label" parent="Visual/Definitiva"]
+offset_left = 30.0
+offset_top = -44.0
+offset_right = 50.0
+offset_bottom = -28.0
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 12
+text = "0.0"
+
+[node name="Grade2" type="Label" parent="Visual/Definitiva"]
+offset_left = -56.0
+offset_top = 20.0
+offset_right = -30.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 12
+text = "F"
+
+[node name="Coat" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.12, 0.14, 0.2, 1)
+polygon = PackedVector2Array(-14, -8, 14, -8, 22, 30, 6, 32, 0, 20, -6, 32, -22, 30)
+
+[node name="Collar" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.85, 0.9, 0.95, 1)
+polygon = PackedVector2Array(-15, -10, 15, -10, 12, -3, 0, 2, -12, -3)
+
+[node name="Buttons" type="Line2D" parent="Visual"]
+visible = false
+points = PackedVector2Array(0, 4, 0, 26)
+width = 2.0
+default_color = Color(0.6, 0.75, 0.9, 1)
+
+[node name="Face" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.08, 0.09, 0.13, 1)
+polygon = PackedVector2Array(-9, -24, 9, -24, 10, -10, -10, -10)
+
+[node name="Eyes" type="Node2D" parent="Visual"]
+visible = false
+modulate = Color(0.4, 0.8, 1, 1)
+
+[node name="EyeL" type="Polygon2D" parent="Visual/Eyes"]
+polygon = PackedVector2Array(-7, -19, -2, -19, -2, -16, -7, -16)
+
+[node name="EyeR" type="Polygon2D" parent="Visual/Eyes"]
+polygon = PackedVector2Array(2, -19, 7, -19, 7, -16, 2, -16)
+
+[node name="Hat" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.82, 0.86, 0.92, 1)
+polygon = PackedVector2Array(-16, -24, 16, -24, 14, -36, 6, -40, -6, -40, -14, -36)
+
+[node name="HatBand" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.2, 0.24, 0.32, 1)
+polygon = PackedVector2Array(-16, -28, 16, -28, 16, -24, -16, -24)
+
+[node name="Docs" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Doc1" type="Polygon2D" parent="Visual/Docs"]
+color = Color(0.92, 0.92, 0.85, 0.9)
+polygon = PackedVector2Array(36, -6, 46, -6, 46, 8, 36, 8)
+
+[node name="Doc2" type="Polygon2D" parent="Visual/Docs"]
+color = Color(0.92, 0.92, 0.85, 0.9)
+polygon = PackedVector2Array(-46, -6, -36, -6, -36, 8, -46, 8)
+
+[node name="Doc3" type="Polygon2D" parent="Visual/Docs"]
+color = Color(0.92, 0.92, 0.85, 0.9)
+polygon = PackedVector2Array(-5, -52, 5, -52, 5, -38, -5, -38)
+
+[node name="Doc4" type="Polygon2D" parent="Visual/Docs"]
+color = Color(0.92, 0.92, 0.85, 0.9)
+polygon = PackedVector2Array(-5, 40, 5, 40, 5, 54, -5, 54)
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 200

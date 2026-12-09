@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"excusa_medica"
+display_name = "Excusa médica"
+description = "Absorbe un golpe por sala sin perder estabilidad."
+color = Color(1.0, 1.0, 1.0, 1)
+add_stats = {"shield_charges": 1.0}
+mult_stats = {}
+price = 8
+unlock_credits = 4

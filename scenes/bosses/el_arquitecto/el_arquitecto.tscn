@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/el_arquitecto.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/el_arquitecto.png" id="90_boss_art"]
+[ext_resource type="Script" path="res://scripts/effects/frame_anim.gd" id="91_anim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 20.0
+
+[node name="ElArquitecto" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+phase_thresholds = Array[float]([0.66, 0.33])
+display_name = "El Edificio"
+move_speed = 0.0
+spawn_delay = 2.5
+knockback_force = 0.0
+use_pathfinding = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Art" type="Sprite2D" parent="Visual"]
+texture_filter = 1
+position = Vector2(0, 1)
+texture = ExtResource("90_boss_art")
+hframes = 4
+script = ExtResource("91_anim")
+fps = 2.0
+frame_count = 2
+
+
+[node name="Cables" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.12, 0.16, 0.22, 1)
+polygon = PackedVector2Array(-14, 10, -20, 30, -16, 31, -10, 12, 10, 12, 16, 31, 20, 30, 14, 10, 4, 12, 6, 34, 2, 34, 0, 13, -2, 34, -6, 34, -4, 12)
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.16, 0.2, 0.3, 1)
+polygon = PackedVector2Array(-16, -4, 16, -4, 20, 14, -20, 14)
+
+[node name="Core" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.25, 0.65, 1, 1)
+polygon = PackedVector2Array(0, -2, 6, 2, 6, 9, 0, 13, -6, 9, -6, 2)
+
+[node name="Head" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.2, 0.26, 0.38, 1)
+polygon = PackedVector2Array(-14, -28, 14, -28, 16, -8, -16, -8)
+
+[node name="Screen" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.02, 0.05, 0.08, 1)
+polygon = PackedVector2Array(-11, -25, 11, -25, 12, -11, -12, -11)
+
+[node name="EyeLeft" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.3, 1, 0.9, 1)
+polygon = PackedVector2Array(-8, -20, -2, -20, -2, -17, -8, -17)
+
+[node name="EyeRight" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.3, 1, 0.9, 1)
+polygon = PackedVector2Array(2, -20, 8, -20, 8, -17, 2, -17)
+
+[node name="Halo" type="Line2D" parent="Visual"]
+visible = false
+points = PackedVector2Array(0, -40, 26, -30, 36, -4, 26, 22, 0, 32, -26, 22, -36, -4, -26, -30, 0, -40)
+width = 1.5
+default_color = Color(0.3, 1, 0.9, 0.55)
+
+[node name="Code" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Tag" type="Label" parent="Visual/Code"]
+offset_left = -60.0
+offset_top = -46.0
+offset_right = -36.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.4, 1, 0.85, 0.85)
+theme_override_font_sizes/font_size = 11
+text = "</>"
+horizontal_alignment = 1
+
+[node name="Braces" type="Label" parent="Visual/Code"]
+offset_left = 34.0
+offset_top = -48.0
+offset_right = 58.0
+offset_bottom = -32.0
+theme_override_colors/font_color = Color(0.4, 1, 0.85, 0.85)
+theme_override_font_sizes/font_size = 11
+text = "{ }"
+horizontal_alignment = 1
+
+[node name="Bits" type="Label" parent="Visual/Code"]
+offset_left = 36.0
+offset_top = 6.0
+offset_right = 60.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.4, 1, 0.85, 0.85)
+theme_override_font_sizes/font_size = 11
+text = "01"
+horizontal_alignment = 1
+
+[node name="If" type="Label" parent="Visual/Code"]
+offset_left = -62.0
+offset_top = 4.0
+offset_right = -38.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.4, 1, 0.85, 0.85)
+theme_override_font_sizes/font_size = 11
+text = "if"
+horizontal_alignment = 1
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 100

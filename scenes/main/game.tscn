@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room.tscn" id="2_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/core/camera_shake.gd" id="4_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="6_end"]
+[ext_resource type="Script" path="res://scripts/rooms/room_template.gd" id="7_template_script"]
+[ext_resource type="Resource" path="res://resources/room_templates/inicio_salon.tres" id="8_inicio"]
+[ext_resource type="Resource" path="res://resources/room_templates/combate_salon.tres" id="9_salon"]
+[ext_resource type="Resource" path="res://resources/room_templates/combate_hileras.tres" id="10_hileras"]
+[ext_resource type="Resource" path="res://resources/room_templates/combate_columnas.tres" id="11_columnas"]
+[ext_resource type="Resource" path="res://resources/room_templates/combate_examen.tres" id="12_examen"]
+[ext_resource type="Resource" path="res://resources/room_templates/jefe_parciales.tres" id="13_jefe"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_entry.gd" id="14_entry_script"]
+[ext_resource type="Resource" path="res://resources/subjects/matematicas.tres" id="21_matematicas"]
+[ext_resource type="Resource" path="res://resources/subjects/programacion.tres" id="22_programacion"]
+[ext_resource type="Resource" path="res://resources/subjects/bases_de_datos.tres" id="25_bases_de_datos"]
+[ext_resource type="Resource" path="res://resources/subjects/fisica.tres" id="26_fisica"]
+[ext_resource type="Resource" path="res://resources/subjects/redes.tres" id="27_redes"]
+[ext_resource type="Resource" path="res://resources/subjects/evaluacion_definitiva.tres" id="28_definitiva"]
+[ext_resource type="Script" path="res://scripts/progression/subject_data.gd" id="23_subject_script"]
+[ext_resource type="Resource" path="res://resources/enemies/error_de_compilacion.tres" id="24_error"]
+[ext_resource type="Resource" path="res://resources/enemies/parcial_sorpresa.tres" id="15_parcial_sorpresa"]
+[ext_resource type="Resource" path="res://resources/enemies/trabajo_pendiente.tres" id="16_trabajo_pendiente"]
+[ext_resource type="Resource" path="res://resources/enemies/bug.tres" id="17_bug"]
+[ext_resource type="Resource" path="res://resources/enemies/companero_fantasma.tres" id="18_companero_fantasma"]
+[ext_resource type="Resource" path="res://resources/enemies/estres.tres" id="19_estres"]
+[ext_resource type="Resource" path="res://resources/enemies/fecha_limite.tres" id="20_fecha_limite"]
+[ext_resource type="Resource" path="res://resources/items/apuntes_del_companero.tres" id="40_item"]
+[ext_resource type="Resource" path="res://resources/items/beca_universitaria.tres" id="41_item"]
+[ext_resource type="Resource" path="res://resources/items/cafe_recalentado.tres" id="42_item"]
+[ext_resource type="Resource" path="res://resources/items/calculadora_cientifica.tres" id="43_item"]
+[ext_resource type="Resource" path="res://resources/items/codigo_stack_overflow.tres" id="44_item"]
+[ext_resource type="Resource" path="res://resources/items/curva_de_notas.tres" id="45_item"]
+[ext_resource type="Resource" path="res://resources/items/excusa_medica.tres" id="46_item"]
+[ext_resource type="Resource" path="res://resources/items/fotocopia_del_parcial.tres" id="47_item"]
+[ext_resource type="Resource" path="res://resources/items/lapicero_prestado.tres" id="48_item"]
+[ext_resource type="Resource" path="res://resources/items/memoria_usb_infectada.tres" id="49_item"]
+[ext_resource type="Resource" path="res://resources/items/plazo_extendido.tres" id="50_item"]
+[ext_resource type="Resource" path="res://resources/items/portatil_alto_rendimiento.tres" id="51_item"]
+[ext_resource type="Resource" path="res://resources/items/trabajo_en_grupo.tres" id="52_item"]
+[ext_resource type="Resource" path="res://resources/items/trasnocho.tres" id="53_item"]
+[ext_resource type="Resource" path="res://resources/items/seguro_estudiantil.tres" id="54_item"]
+[ext_resource type="Resource" path="res://resources/items/almuerzo_casero.tres" id="55_item"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="30_item_script"]
+[ext_resource type="Resource" path="res://resources/room_templates/biblioteca.tres" id="31_biblioteca"]
+[ext_resource type="Resource" path="res://resources/room_templates/cafeteria.tres" id="32_cafeteria"]
+[ext_resource type="PackedScene" path="res://scenes/ui/vs_screen.tscn" id="33_vs"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="34_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/story_overlay.tscn" id="35_story"]
+[ext_resource type="Resource" path="res://resources/room_templates/sala_secreta.tres" id="36_secret"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_script")
+secret_template = ExtResource("36_secret")
+subject = ExtResource("21_matematicas")
+subjects = Array[ExtResource("23_subject_script")]([ExtResource("21_matematicas"), ExtResource("22_programacion"), ExtResource("25_bases_de_datos"), ExtResource("26_fisica"), ExtResource("27_redes")])
+final_exam = ExtResource("28_definitiva")
+room_scene = ExtResource("2_room")
+player_scene = ExtResource("3_player")
+room_templates = Array[ExtResource("7_template_script")]([ExtResource("8_inicio"), ExtResource("9_salon"), ExtResource("10_hileras"), ExtResource("11_columnas"), ExtResource("12_examen"), ExtResource("13_jefe"), ExtResource("31_biblioteca"), ExtResource("32_cafeteria")])
+enemy_pool = Array[ExtResource("14_entry_script")]([ExtResource("15_parcial_sorpresa"), ExtResource("16_trabajo_pendiente"), ExtResource("17_bug"), ExtResource("18_companero_fantasma"), ExtResource("19_estres"), ExtResource("20_fecha_limite"), ExtResource("24_error")])
+item_pool = Array[ExtResource("30_item_script")]([ExtResource("40_item"), ExtResource("41_item"), ExtResource("42_item"), ExtResource("43_item"), ExtResource("44_item"), ExtResource("45_item"), ExtResource("46_item"), ExtResource("47_item"), ExtResource("48_item"), ExtResource("49_item"), ExtResource("50_item"), ExtResource("51_item"), ExtResource("52_item"), ExtResource("53_item"), ExtResource("54_item"), ExtResource("55_item")])
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="RoomHolder" type="Node2D" parent="World"]
+
+[node name="PlayerHolder" type="Node2D" parent="World"]
+
+[node name="Projectiles" type="Node2D" parent="World"]
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(320, 140)
+script = ExtResource("4_camera")
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="Transition" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Fade" type="ColorRect" parent="Transition"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="EndScreen" parent="." instance=ExtResource("6_end")]
+
+[node name="VsScreen" parent="." instance=ExtResource("33_vs")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("34_pause")]
+
+[node name="StoryOverlay" parent="." instance=ExtResource("35_story")]

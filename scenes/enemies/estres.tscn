@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_shooter.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/estres.png" id="80_art"]
+[ext_resource type="Script" path="res://scripts/effects/frame_anim.gd" id="81_anim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 9
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 11
+
+[node name="Estres" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_script")
+display_name = "Estrés"
+move_speed = 40.0
+contact_damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Art" type="Sprite2D" parent="Visual"]
+texture = ExtResource("80_art")
+offset = Vector2(0, 0)
+hframes = 2
+script = ExtResource("81_anim")
+fps = 3.0
+frame_count = 0
+
+[node name="Aura" type="Polygon2D" parent="Visual"]
+color = Color(0.35, 0.1, 0.4, 1)
+polygon = PackedVector2Array(12, 0, 7.4, 3.1, 8.5, 8.5, 3.1, 7.4, 0, 12, -3.1, 7.4, -8.5, 8.5, -7.4, 3.1, -12, 0, -7.4, -3.1, -8.5, -8.5, -3.1, -7.4, -0, -12, 3.1, -7.4, 8.5, -8.5, 7.4, -3.1)
+visible = false
+
+[node name="Core" type="Polygon2D" parent="Visual"]
+color = Color(0.12, 0.05, 0.16, 1)
+polygon = PackedVector2Array(6.5, 2.7, 2.7, 6.5, -2.7, 6.5, -6.5, 2.7, -6.5, -2.7, -2.7, -6.5, 2.7, -6.5, 6.5, -2.7)
+visible = false
+
+[node name="EyeL" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.2, 0.25, 1)
+polygon = PackedVector2Array(-5, -3, -2, -3, -2, 0, -5, 0)
+visible = false
+
+[node name="EyeR" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.2, 0.25, 1)
+polygon = PackedVector2Array(2, -3, 5, -3, 5, 0, 2, 0)
+visible = false
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 4

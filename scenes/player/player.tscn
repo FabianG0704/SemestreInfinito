@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/projectile.tscn" id="2_shot"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/combat/player_stats.gd" id="4_stats"]
+[ext_resource type="Script" path="res://scripts/items/synergy_data.gd" id="5_synergy_script"]
+[ext_resource type="Resource" path="res://resources/synergies/red_neuronal.tres" id="20_syn5"]
+[ext_resource type="Resource" path="res://resources/synergies/reaccion_en_cadena.tres" id="21_syn6"]
+[ext_resource type="Resource" path="res://resources/synergies/inyeccion_sql.tres" id="22_syn7"]
+[ext_resource type="Resource" path="res://resources/synergies/noche_de_entrega.tres" id="6_syn1"]
+[ext_resource type="Resource" path="res://resources/synergies/copiar_y_pegar.tres" id="7_syn2"]
+[ext_resource type="Resource" path="res://resources/synergies/grupo_de_estudio.tres" id="8_syn3"]
+[ext_resource type="Resource" path="res://resources/synergies/calculo_avanzado.tres" id="9_syn4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 9.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+projectile_scene = ExtResource("2_shot")
+synergy_pool = Array[ExtResource("5_synergy_script")]([ExtResource("6_syn1"), ExtResource("7_syn2"), ExtResource("8_syn3"), ExtResource("9_syn4"), ExtResource("20_syn5"), ExtResource("21_syn6"), ExtResource("22_syn7")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sheet" type="Sprite2D" parent="Visual"]
+offset = Vector2(0, -9)
+hframes = 4
+vframes = 8
+
+[node name="Accessory" type="Sprite2D" parent="Visual/Sheet"]
+offset = Vector2(0, -9)
+hframes = 4
+vframes = 8
+
+[node name="HeldItem" type="Sprite2D" parent="Visual"]
+visible = false
+position = Vector2(0, -26)
+
+[node name="ShieldVisual" type="Node2D" parent="."]
+visible = false
+
+[node name="Ring" type="Line2D" parent="ShieldVisual"]
+points = PackedVector2Array(0, -17, 12, -12, 17, 0, 12, 12, 0, 17, -12, 12, -17, 0, -12, -12, 0, -17)
+width = 1.5
+default_color = Color(1, 1, 1, 0.75)
+
+[node name="Companions" type="Node2D" parent="."]
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 6
+invulnerability_time = 1.0
+
+[node name="Stats" type="Node" parent="."]
+script = ExtResource("4_stats")

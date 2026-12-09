@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"portatil_alto_rendimiento"
+display_name = "Portátil de alto rendimiento"
+description = "+1 disparo por segundo."
+color = Color(0.4, 0.9, 0.95, 1)
+add_stats = {"fire_rate": 1.0}
+mult_stats = {}
+price = 8
+unlock_credits = 0

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_compile_error.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/error_de_compilacion.png" id="80_art"]
+[ext_resource type="Script" path="res://scripts/effects/frame_anim.gd" id="81_anim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 11.0
+
+[node name="ErrorDeCompilacion" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_script")
+display_name = "Error de compilación"
+move_speed = 35.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Art" type="Sprite2D" parent="Visual"]
+texture = ExtResource("80_art")
+offset = Vector2(0, 0)
+hframes = 2
+script = ExtResource("81_anim")
+fps = 0.0
+frame_count = 0
+
+[node name="Frame" type="Polygon2D" parent="Visual"]
+color = Color(0.85, 0.85, 0.9, 1)
+polygon = PackedVector2Array(-11, -10, 11, -10, 11, 9, -11, 9)
+visible = false
+
+[node name="TitleBar" type="Polygon2D" parent="Visual"]
+color = Color(0.25, 0.4, 0.85, 1)
+polygon = PackedVector2Array(-11, -10, 11, -10, 11, -6, -11, -6)
+visible = false
+
+[node name="Screen" type="Polygon2D" parent="Visual"]
+color = Color(0.45, 0.45, 0.5, 1)
+polygon = PackedVector2Array(-9, -5, 9, -5, 9, 7, -9, 7)
+visible = false
+
+[node name="Mark" type="Label" parent="Visual"]
+offset_left = -9.0
+offset_top = -7.0
+offset_right = 9.0
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "..."
+horizontal_alignment = 1
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 4

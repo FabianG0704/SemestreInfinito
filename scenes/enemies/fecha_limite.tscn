@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_deadline.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fecha_limite.png" id="80_art"]
+[ext_resource type="Script" path="res://scripts/effects/frame_anim.gd" id="81_anim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 9
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 11
+
+[node name="FechaLimite" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_script")
+display_name = "Fecha límite"
+move_speed = 45.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Art" type="Sprite2D" parent="Visual"]
+texture = ExtResource("80_art")
+offset = Vector2(0, -3)
+hframes = 2
+script = ExtResource("81_anim")
+fps = 4.0
+frame_count = 0
+
+[node name="Rim" type="Polygon2D" parent="Visual"]
+color = Color(0.75, 0.2, 0.2, 1)
+polygon = PackedVector2Array(10.2, 4.2, 4.2, 10.2, -4.2, 10.2, -10.2, 4.2, -10.2, -4.2, -4.2, -10.2, 4.2, -10.2, 10.2, -4.2)
+visible = false
+
+[node name="Face" type="Polygon2D" parent="Visual"]
+color = Color(0.95, 0.9, 0.75, 1)
+polygon = PackedVector2Array(8.3, 3.4, 3.4, 8.3, -3.4, 8.3, -8.3, 3.4, -8.3, -3.4, -3.4, -8.3, 3.4, -8.3, 8.3, -3.4)
+visible = false
+
+[node name="HandH" type="Polygon2D" parent="Visual"]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(-1, -6, 1, -6, 1, 0, -1, 0)
+visible = false
+
+[node name="HandM" type="Polygon2D" parent="Visual"]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(0, -1, 6, -1, 6, 1, 0, 1)
+visible = false
+
+[node name="BellL" type="Polygon2D" parent="Visual"]
+color = Color(0.75, 0.2, 0.2, 1)
+polygon = PackedVector2Array(-10, -14, -5, -14, -5, -10, -10, -10)
+visible = false
+
+[node name="BellR" type="Polygon2D" parent="Visual"]
+color = Color(0.75, 0.2, 0.2, 1)
+polygon = PackedVector2Array(5, -14, 10, -14, 10, -10, 5, -10)
+visible = false
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 2
+
+[node name="CountdownLabel" type="Label" parent="."]
+offset_left = -12.0
+offset_top = -30.0
+offset_right = 12.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(1, 0.35, 0.3, 1)
+theme_override_font_sizes/font_size = 12
+text = "2"
+horizontal_alignment = 1

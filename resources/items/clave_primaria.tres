@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"clave_primaria"
+display_name = "Clave primaria"
+description = "Recompensa de Bases de Datos: más velocidad, y tus disparos atraviesan a un enemigo."
+color = Color(0.45, 1, 0.6, 1)
+add_stats = {"move_speed": 15.0, "pierce": 1.0}
+mult_stats = {}
+in_pool = false

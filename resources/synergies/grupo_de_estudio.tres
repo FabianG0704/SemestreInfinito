@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/synergy_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"grupo_de_estudio"
+display_name = "Grupo de estudio"
+description = "Trabajo en grupo + Apuntes del compañero: se une un segundo compañero."
+required = Array[StringName]([&"trabajo_en_grupo", &"apuntes_del_companero"])
+add_stats = {"companions": 1.0}

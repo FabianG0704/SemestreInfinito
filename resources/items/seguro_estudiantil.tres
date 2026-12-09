@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"seguro_estudiantil"
+display_name = "Seguro estudiantil"
+description = "+2 de estabilidad máxima. Cubre accidentes, no parciales."
+color = Color(0.95, 0.35, 0.45, 1)
+add_stats = {"max_stability": 2.0}
+mult_stats = {}
+price = 8
+unlock_credits = 0

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ancho_de_banda"
+display_name = "Ancho de banda"
+description = "Recompensa de Redes: +25 % de cadencia de disparo."
+color = Color(0.95, 0.5, 1, 1)
+add_stats = {}
+mult_stats = {"fire_rate": 1.25}
+in_pool = false

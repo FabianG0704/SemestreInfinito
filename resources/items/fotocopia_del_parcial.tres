@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"fotocopia_del_parcial"
+display_name = "Fotocopia del parcial"
+description = "Disparas un proyectil adicional."
+color = Color(0.95, 0.95, 0.9, 1)
+add_stats = {"projectile_count": 1.0}
+mult_stats = {}
+price = 9
+unlock_credits = 6

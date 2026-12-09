@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/synergy_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"calculo_avanzado"
+display_name = "Cálculo avanzado"
+description = "Raíz del conocimiento + Calculadora científica: los críticos hacen ×3."
+required = Array[StringName]([&"raiz_del_conocimiento", &"calculadora_cientifica"])
+add_stats = {"crit_multiplier": 1.0}

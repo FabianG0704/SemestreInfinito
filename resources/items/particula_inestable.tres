@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"particula_inestable"
+display_name = "Partícula inestable"
+description = "Recompensa de Física: 25 % de probabilidad de una pequeña explosión al impactar."
+color = Color(0.8, 0.5, 1, 1)
+add_stats = {"explode_chance": 0.25}
+mult_stats = {}
+in_pool = false

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"trasnocho"
+display_name = "Trasnocho"
+description = "+2 de daño a cambio de 2 de estabilidad máxima."
+color = Color(0.35, 0.3, 0.6, 1)
+add_stats = {"damage": 2.0, "max_stability": -2.0}
+mult_stats = {}
+price = 7
+unlock_credits = 5

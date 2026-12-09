@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/nodo_maestro.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/nodo_maestro.png" id="90_boss_art"]
+[ext_resource type="Script" path="res://scripts/effects/frame_anim.gd" id="91_anim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 20.0
+
+[node name="NodoMaestro" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+phase_thresholds = Array[float]([0.66, 0.33])
+display_name = "El Nodo Maestro"
+move_speed = 0.0
+spawn_delay = 2.5
+knockback_force = 0.0
+use_pathfinding = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Art" type="Sprite2D" parent="Visual"]
+texture_filter = 1
+position = Vector2(0, -8)
+texture = ExtResource("90_boss_art")
+hframes = 4
+script = ExtResource("91_anim")
+fps = 2.0
+frame_count = 2
+
+
+[node name="CableA" type="Line2D" parent="Visual"]
+visible = false
+points = PackedVector2Array(-14, 6, -26, 18, -30, 34)
+width = 3.0
+default_color = Color(0.3, 0.2, 0.4, 1)
+
+[node name="CableB" type="Line2D" parent="Visual"]
+visible = false
+points = PackedVector2Array(14, 6, 26, 18, 30, 34)
+width = 3.0
+default_color = Color(0.3, 0.2, 0.4, 1)
+
+[node name="CableC" type="Line2D" parent="Visual"]
+visible = false
+points = PackedVector2Array(-6, 14, -8, 26, -2, 36)
+width = 3.0
+default_color = Color(0.85, 0.4, 0.95, 1)
+
+[node name="CableD" type="Line2D" parent="Visual"]
+visible = false
+points = PackedVector2Array(6, 14, 10, 26, 6, 36)
+width = 3.0
+default_color = Color(0.4, 1, 0.9, 1)
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.16, 0.12, 0.22, 1)
+polygon = PackedVector2Array(-20, -16, 20, -16, 24, 10, 14, 16, -14, 16, -24, 10)
+
+[node name="Ports" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.05, 0.05, 0.08, 1)
+polygon = PackedVector2Array(-18, 4, 18, 4, 18, 10, -18, 10)
+
+[node name="Core" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.85, 0.4, 0.95, 1)
+polygon = PackedVector2Array(0, -12, 8, -6, 8, 2, 0, 6, -8, 2, -8, -6)
+
+[node name="Ring" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="N1" type="Polygon2D" parent="Visual/Ring"]
+color = Color(0.4, 1, 0.9, 1)
+polygon = PackedVector2Array(-3, -33, 3, -33, 3, -27, -3, -27)
+
+[node name="N2" type="Polygon2D" parent="Visual/Ring"]
+color = Color(0.4, 1, 0.9, 1)
+polygon = PackedVector2Array(27, -3, 33, -3, 33, 3, 27, 3)
+
+[node name="N3" type="Polygon2D" parent="Visual/Ring"]
+color = Color(0.4, 1, 0.9, 1)
+polygon = PackedVector2Array(-33, -3, -27, -3, -27, 3, -33, 3)
+
+[node name="Links" type="Line2D" parent="Visual/Ring"]
+points = PackedVector2Array(0, -30, 30, 0, -30, 0, 0, -30)
+width = 1.0
+default_color = Color(0.4, 1, 0.9, 0.45)
+
+[node name="Firewall" type="Line2D" parent="."]
+width = 2.0
+default_color = Color(1, 0.55, 0.3, 0.6)
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 120

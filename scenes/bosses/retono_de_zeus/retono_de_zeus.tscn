@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/retono_de_zeus.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/retono_de_zeus.png" id="90_boss_art"]
+[ext_resource type="Script" path="res://scripts/effects/frame_anim.gd" id="91_anim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 22.0
+
+[node name="RetonoDeZeus" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+display_name = "El Retoño de Zeus"
+move_speed = 0.0
+spawn_delay = 2.5
+knockback_force = 0.0
+use_pathfinding = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Art" type="Sprite2D" parent="Visual"]
+texture_filter = 1
+position = Vector2(0, -2)
+texture = ExtResource("90_boss_art")
+hframes = 4
+script = ExtResource("91_anim")
+fps = 2.0
+frame_count = 2
+
+
+[node name="Roots" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.32, 0.2, 0.1, 1)
+polygon = PackedVector2Array(-14, 28, -22, 32, -10, 30, 0, 33, 10, 30, 22, 32, 14, 28)
+
+[node name="Trunk" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.45, 0.3, 0.16, 1)
+polygon = PackedVector2Array(-7, -2, 7, -2, 9, 22, 14, 28, -14, 28, -9, 22)
+
+[node name="ArmLeft" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.45, 0.3, 0.16, 1)
+polygon = PackedVector2Array(-7, 4, -26, -6, -28, -2, -7, 10)
+
+[node name="ArmRight" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.45, 0.3, 0.16, 1)
+polygon = PackedVector2Array(7, 4, 26, -6, 28, -2, 7, 10)
+
+[node name="Canopy" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Leaves" type="Polygon2D" parent="Visual/Canopy"]
+color = Color(0.16, 0.42, 0.24, 1)
+polygon = PackedVector2Array(26, -18, 23.4, -9.5, 16.2, -2.8, 5.8, 1, -5.8, 1, -16.2, -2.8, -23.4, -9.5, -26, -18, -23.4, -26.5, -16.2, -33.2, -5.8, -37, 5.8, -37, 16.2, -33.2, 23.4, -26.5)
+
+[node name="BoltLeft" type="Polygon2D" parent="Visual/Canopy"]
+color = Color(1, 0.92, 0.35, 1)
+polygon = PackedVector2Array(-20, -30, -12, -22, -16, -20, -6, -10, -18, -18, -14, -20)
+
+[node name="BoltRight" type="Polygon2D" parent="Visual/Canopy"]
+color = Color(1, 0.92, 0.35, 1)
+polygon = PackedVector2Array(18, -32, 10, -22, 15, -21, 6, -10, 18, -19, 13, -20)
+
+[node name="EyeLeft" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(1, 0.95, 0.4, 1)
+polygon = PackedVector2Array(-6, 2, -2, 2, -2, 5, -6, 5)
+
+[node name="EyeRight" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(1, 0.95, 0.4, 1)
+polygon = PackedVector2Array(2, 2, 6, 2, 6, 5, 2, 5)
+
+[node name="Formulas" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Pi" type="Label" parent="Visual/Formulas"]
+offset_left = -54.0
+offset_top = -48.0
+offset_right = -34.0
+offset_bottom = -32.0
+theme_override_colors/font_color = Color(0.8, 1, 0.75, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "π"
+horizontal_alignment = 1
+
+[node name="Sq" type="Label" parent="Visual/Formulas"]
+offset_left = 24.0
+offset_top = -52.0
+offset_right = 44.0
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(0.8, 1, 0.75, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "x²"
+horizontal_alignment = 1
+
+[node name="Root" type="Label" parent="Visual/Formulas"]
+offset_left = 30.0
+offset_top = -2.0
+offset_right = 50.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0.8, 1, 0.75, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "√"
+horizontal_alignment = 1
+
+[node name="Delta" type="Label" parent="Visual/Formulas"]
+offset_left = -58.0
+offset_top = -4.0
+offset_right = -38.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.8, 1, 0.75, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "Δ"
+horizontal_alignment = 1
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 90

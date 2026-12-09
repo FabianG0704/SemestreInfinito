@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"calculadora_cientifica"
+display_name = "Calculadora científica"
+description = "+15 % de probabilidad de crítico."
+color = Color(0.6, 0.65, 0.7, 1)
+add_stats = {"crit_chance": 0.15}
+mult_stats = {}
+price = 6
+unlock_credits = 0

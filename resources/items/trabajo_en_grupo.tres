@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"trabajo_en_grupo"
+display_name = "Trabajo en grupo"
+description = "Un compañero te acompaña y dispara al enemigo más cercano."
+color = Color(0.55, 0.85, 1.0, 1)
+add_stats = {"companions": 1.0}
+mult_stats = {}
+price = 9
+unlock_credits = 3

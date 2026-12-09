@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"apuntes_del_companero"
+display_name = "Apuntes del compañero"
+description = "+80 de alcance y proyectiles más rápidos."
+color = Color(1.0, 0.9, 0.45, 1)
+add_stats = {"shot_range": 80.0, "shot_speed": 40.0}
+mult_stats = {}
+price = 5
+unlock_credits = 0

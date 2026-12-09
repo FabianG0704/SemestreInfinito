@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"cafe_recalentado"
+display_name = "Café recalentado"
+description = "Más velocidad de ataque: +0.75 disparos/s y +10 de velocidad."
+color = Color(0.75, 0.45, 0.25, 1)
+add_stats = {"fire_rate": 0.75, "move_speed": 10.0}
+mult_stats = {}
+price = 6
+unlock_credits = 0

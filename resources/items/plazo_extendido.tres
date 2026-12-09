@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"plazo_extendido"
+display_name = "Plazo extendido"
+description = "Los enemigos se mueven un 20 % más lento."
+color = Color(0.7, 0.55, 1.0, 1)
+add_stats = {}
+mult_stats = {"enemy_speed_mult": 0.8}
+price = 7
+unlock_credits = 2

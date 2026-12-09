@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SubjectData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/subject_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/el_arquitecto/el_arquitecto.tscn" id="2_boss"]
+[ext_resource type="Resource" path="res://resources/room_templates/jefe_programacion.tres" id="3_template"]
+[ext_resource type="Resource" path="res://resources/items/nucleo_neuronal.tres" id="4_item"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_entry.gd" id="5_entry"]
+[ext_resource type="Resource" path="res://resources/enemies/robot_de_practica.tres" id="6_robot"]
+[ext_resource type="Script" path="res://scripts/rooms/room_template.gd" id="7_template_script"]
+[ext_resource type="Resource" path="res://resources/room_templates/combate_laboratorio.tres" id="8_lab"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Programación"
+boss_name = "El Edificio"
+boss_quote = "«¿Ingeniero de sistemas? Qué tierno. Yo compilo a la primera; ustedes existen para aplaudirme»."
+boss_scene = ExtResource("2_boss")
+boss_template = ExtResource("3_template")
+tint = Color(0.82, 0.95, 1.1, 1)
+reward_item = ExtResource("4_item")
+extra_enemies = Array[ExtResource("5_entry")]([ExtResource("6_robot")])
+extra_templates = Array[ExtResource("7_template_script")]([ExtResource("8_lab")])
+phase_messages = Array[String](["¿Todavía sigues en pie? Te aprendí de memoria. Eres predecible, como todo tu gremio.", "Basta. Nadie le levanta la mano a El Edificio. Nadie."])
+defeat_line = "Imposible... ¿un simple estudiante de sistemas? Esto no lo sube nadie a producción."
+story_document = "registro_arquitecto"

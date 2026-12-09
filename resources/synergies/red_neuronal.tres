@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/synergy_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"red_neuronal"
+display_name = "Red neuronal"
+description = "Núcleo neuronal + Ancho de banda: un proyectil teledirigido más."
+required = Array[StringName]([&"nucleo_neuronal", &"ancho_de_banda"])
+add_stats = {"homing_shots": 1.0}

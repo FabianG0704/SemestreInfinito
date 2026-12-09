@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/synergy_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"reaccion_en_cadena"
+display_name = "Reacción en cadena"
+description = "Fotocopia del parcial + Partícula inestable: +15 % de probabilidad de explosión."
+required = Array[StringName]([&"fotocopia_del_parcial", &"particula_inestable"])
+add_stats = {"explode_chance": 0.15}

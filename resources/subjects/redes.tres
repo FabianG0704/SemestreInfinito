@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SubjectData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/subject_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/nodo_maestro/nodo_maestro.tscn" id="2_boss"]
+[ext_resource type="Resource" path="res://resources/room_templates/jefe_redes.tres" id="3_template"]
+[ext_resource type="Resource" path="res://resources/items/ancho_de_banda.tres" id="4_item"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_entry.gd" id="5_entry"]
+[ext_resource type="Resource" path="res://resources/enemies/paquete_perdido.tres" id="6_enemy"]
+[ext_resource type="Script" path="res://scripts/rooms/room_template.gd" id="7_template_script"]
+[ext_resource type="Resource" path="res://resources/room_templates/combate_laboratorio_redes.tres" id="8_room"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Redes"
+boss_name = "El Nodo Maestro"
+boss_quote = "«Destino inaccesible. Conexión rechazada»."
+boss_scene = ExtResource("2_boss")
+boss_template = ExtResource("3_template")
+tint = Color(1.06, 0.9, 1.12, 1)
+reward_item = ExtResource("4_item")
+extra_enemies = Array[ExtResource("5_entry")]([ExtResource("6_enemy")])
+extra_templates = Array[ExtResource("7_template_script")]([ExtResource("8_room")])
+phase_messages = Array[String](["Reencaminando: la red se cierra en anillo", "Tráfico máximo: paquetes en ráfaga"])
+defeat_line = "Conexión... establecida. Pero el destino sigue siendo el mismo."
